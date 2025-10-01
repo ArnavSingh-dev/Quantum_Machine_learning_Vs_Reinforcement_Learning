@@ -1,0 +1,38 @@
+from qiskit import QuantumCircuit
+from qiskit_aer import AerSimulator
+from qiskit.visualization import plot_histogram
+import matplotlib.pyplot as plt
+
+def initialize_circuit():
+    # 4 qubits - 2 for x-axis, 2 for y-axis
+    qc = QuantumCircuit(4)
+    # Initialize qubits in the superposition state
+    qc.h(range(4))
+    return qc
+
+def apply_quantum_walk(qc, steps):
+    # Placeholder: Apply steps of the quantum walk
+    for _ in range(steps):
+        pass  # Maze logic would go here
+
+def measure_circuit(qc):
+    qc.measure_all()
+
+def run_quantum_walk(steps=5):
+    qc = initialize_circuit()
+    apply_quantum_walk(qc, steps)
+    measure_circuit(qc)
+
+    simulator = AerSimulator()
+    job = simulator.run(qc, shots=1000)
+    result = job.result()
+    counts = result.get_counts(qc)
+    return counts
+
+def visualize_walk(counts):
+    plot_histogram(counts)
+    plt.show()
+
+# Run and visualize
+counts = run_quantum_walk(steps=5)
+visualize_walk(counts)
